@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title">JO Store | الفخامة العالمية بين يديك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700;900&display=swap');
+        
+        body { font-family: 'Cairo', 'Poppins', sans-serif; background-color: #0b0c0e; color: #e4e6eb; transition: all 0.3s ease; }
+        .gold-gradient { background: linear-gradient(135deg, #dfb76c 0%, #b38938 100%); }
+        .text-gold { color: #dfb76c; }
+        .bg-gold { background-color: #dfb76c; }
+        
+        .product-card:hover {
+            box-shadow: 0 10px 30px -5px rgba(223, 183, 108, 0.18);
+            border-color: #dfb76c;
+        }
+        
+        @keyframes pulse-green {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-pulse { animation: pulse-green 2s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <div class="gold-gradient text-black text-[11px] sm:text-xs font-black py-2 px-4 text-center overflow-hidden whitespace-nowrap shadow-md">
+        <span id="announcement-text" class="inline-block animate-pulse">🔥 عروض صيف 2026: شحن مجاني بالكامل عند الدفع المسبق الحصري | الدفع عند الاستلام متاح بعد المعاينة الكاملة طوال الأسبوع 🔥</span>
+    </div>
+
+    <header class="bg-[#121418] border-b border-gray-800/80 sticky top-0 z-40 backdrop-blur-md bg-opacity-95 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex flex-col md:flex-row justify-between items-center py-4 md:py-0 gap-4 md:gap-0">
+            
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center font-black text-black text-2xl shadow-xl shadow-[#b38938]/5">JO</div>
+                <div>
+                    <h1 id="brand-title" class="text-lg font-black text-white">متجر <span class="text-gold">JO</span> العالمي</h1>
+                    <p id="brand-subtitle" class="text-[10px] text-gray-400">قطع حصرية مستوردة بسعر الجملة</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-2 sm:gap-6 text-xs sm:text-sm font-medium text-gray-400">
+                <a href="index.html" id="nav-home" class="px-3 py-2 text-gold font-bold border-b-2 border-[#dfb76c]">الرئيسية</a>
+                <a href="tech.html" id="nav-tech" class="px-3 py-2 hover:text-gold transition-colors">الأجهزة الذكية</a>
+                <a href="accessories.html" id="nav-acc" class="px-3 py-2 hover:text-gold transition-colors">الإكسسوارات الفاخرة</a>
+                <a href="about.html" id="nav-about" class="px-3 py-2 hover:text-gold transition-colors">من نحن؟</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 bg-[#1a1d24] border border-gray-800 rounded-xl hover:text-gold transition-all text-xs font-bold text-white">
+                    <i class="fas fa-globe text-gold"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <div class="lg:col-span-3 space-y-8">
+            <div class="relative bg-[#1a1d24] border border-gray-800 rounded-3xl p-6 sm:p-10 overflow-hidden shadow-2xl">
+                <div class="relative z-10 max-w-xl space-y-4">
+                    <span id="hero-tag" class="text-[10px] uppercase tracking-widest text-black bg-[#dfb76c] px-2.5 py-1 rounded-md font-black">مجموعة قطع 2026 الحصرية</span>
+                    <h2 id="hero-title" class="text-xl sm:text-3xl font-black text-white leading-tight">ارتقِ بجودة أسلوب حياتك مع منتجاتنا المستوردة خصيصاً لك</h2>
+                    <p id="hero-desc" class="text-xs sm:text-sm text-gray-400">نقوم بفحص واختيار أفضل السلع والملابس والإكسسوارات الشخصية من الأسواق العالمية (تيمو وعلي إكسبريس) لنضعها بين يديك بأسعار الجملة محلياً.</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 id="section-heading" class="text-xs font-bold uppercase tracking-wider text-gray-500">المختارات المتوفرة بالمخزن</h3>
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    
+                    <div class="product-card bg-[#1a1d24] border border-gray-800 p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1 shadow-md group">
+                        <div>
+                            <div class="w-full h-48 bg-[#121418] rounded-xl flex items-center justify-center border border-gray-800/60 mb-4 relative overflow-hidden">
+                                <img src="https://img.kwcdn.com/product/fancy/86c198e6-1473-4618-b449-4b133c08618a.jpg" alt="Retro Dress" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <button onclick="openQuickViewWithGallery('فستان ريترو كاجوال فضفاض', '90 ₪', 'تصميم فرنسي عتيق يجمع بين الراحة والأناقة اليومية وخامة ناعمة باردة.', ['https://img.kwcdn.com/product/fancy/86c198e6-1473-4618-b449-4b133c08618a.jpg', 'https://img.kwcdn.com/product/fancy/86c198e6-1473-4618-b449-4b133c08618a.jpg?imageView2/2/w/100/q/80'], ['S', 'M', 'L', 'XL'], ['أسود / Black', 'ريترو كحلي / Retro Navy'])" class="absolute inset-0 bg-black/70 flex items-center justify-center text-xs font-bold text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fas fa-eye ml-1"></i> <span class="quick-view-text">معاينة الألوان</span>
+                                </button>
+                            </div>
+                            <h4 class="font-bold text-sm text-white mb-2 leading-snug">فستان ريترو كاجوال فضفاض بياقة V وأكمام 3/4</h4>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 mt-4 border-t border-gray-800/60">
+                            <span class="text-gold font-black text-base">90 ₪</span>
+                            <button onclick="openQuickViewWithGallery('فستان ريترو كاجوال فضفاض', '90 ₪', 'تصميم فرنسي عتيق يجمع بين الراحة والأناقة اليومية.', ['https://img.kwcdn.com/product/fancy/86c198e6-1473-4618-b449-4b133c08618a.jpg', 'https://img.kwcdn.com/product/fancy/86c198e6-1473-4618-b449-4b133c08618a.jpg?imageView2/2/w/100/q/80'], ['S', 'M', 'L', 'XL'], ['أسود / Black', 'ريترو كحلي / Retro Navy'])" class="add-to-cart-btn bg-[#121418] hover:bg-[#dfb76c] text-gold hover:text-black border border-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition-all">خيارات المنتج</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card bg-[#1a1d24] border border-gray-800 p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1 shadow-md group">
+                        <div>
+                            <div class="w-full h-48 bg-[#121418] rounded-xl flex items-center justify-center border border-gray-800/60 mb-4 relative overflow-hidden">
+                                <img src="https://img.kwcdn.com/product/fancy/ae30cbf7-e633-45b8-ac69-018b49f48027.jpg" alt="Men Summer Set" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <button onclick="openQuickViewWithGallery('طقم صيفي كاجوال قطعتين', '110 ₪', 'طقم رجالي عصري بطبعة ثلاثية الأبعاد ثلاثية الألوان وخامة مرنة ومنعشة.', ['https://img.kwcdn.com/product/fancy/ae30cbf7-e633-45b8-ac69-018b49f48027.jpg', 'https://img.kwcdn.com/product/fancy/ae30cbf7-e633-45b8-ac69-018b49f48027.jpg?imageView2/2/w/100/q/80'], ['M', 'L', 'XL', 'XXL'], ['ثلاثي الألوان / Tri-Color', 'رمادي كلاسيك / Classic Gray'])" class="absolute inset-0 bg-black/70 flex items-center justify-center text-xs font-bold text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fas fa-eye ml-1"></i> <span class="quick-view-text">معاينة الألوان</span>
+                                </button>
+                            </div>
+                            <h4 class="font-bold text-sm text-white mb-2 leading-snug">طقم صيفي كاجوال قطعتين تيشيرت وشورت بطبعة 3D</h4>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 mt-4 border-t border-gray-800/60">
+                            <span class="text-gold font-black text-base">110 ₪</span>
+                            <button onclick="openQuickViewWithGallery('طقم صيفي كاجوال قطعتين', '110 ₪', 'طقم رجالي عصري بطبعة ثلاثية الأبعاد.', ['https://img.kwcdn.com/product/fancy/ae30cbf7-e633-45b8-ac69-018b49f48027.jpg', 'https://img.kwcdn.com/product/fancy/ae30cbf7-e633-45b8-ac69-018b49f48027.jpg?imageView2/2/w/100/q/80'], ['M', 'L', 'XL', 'XXL'], ['ثلاثي الألوان / Tri-Color', 'رمادي كلاسيك / Classic Gray'])" class="add-to-cart-btn bg-[#121418] hover:bg-[#dfb76c] text-gold hover:text-black border border-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition-all">خيارات المنتج</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card bg-[#1a1d24] border border-gray-800 p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1 shadow-md group">
+                        <div>
+                            <div class="w-full h-48 bg-[#121418] rounded-xl flex items-center justify-center border border-gray-800/60 mb-4 relative overflow-hidden">
+                                <img src="https://img.kwcdn.com/product/fancy/4caa6635-ed53-42ce-9919-2cd51733cfd9.jpg" alt="Women Ice Silk Pants" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <button onclick="openQuickViewWithGallery('بنطلون نسائي بملمس جليدي', '80 ₪', 'بنطلون صيفي متطور مصنوع بتقنية تبريد متقدمة ومقاوم للالتصاق.', ['https://img.kwcdn.com/product/fancy/4caa6635-ed53-42ce-9919-2cd51733cfd9.jpg', 'https://img.kwcdn.com/product/fancy/4caa6635-ed53-42ce-9919-2cd51733cfd9.jpg?imageView2/2/w/100/q/80'], ['S', 'M', 'L', 'XL'], ['أسود جليدي / Ice Black', 'رمادي بارد / Cool Gray'])" class="absolute inset-0 bg-black/70 flex items-center justify-center text-xs font-bold text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fas fa-eye ml-1"></i> <span class="quick-view-text">معاينة الألوان</span>
+                                </button>
+                            </div>
+                            <h4 class="font-bold text-sm text-white mb-2 leading-snug">بنطلون نسائي صيفي بملمس جليدي وتقنية التبريد السريع</h4>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 mt-4 border-t border-gray-800/60">
+                            <span class="text-gold font-black text-base">80 ₪</span>
+                            <button onclick="openQuickViewWithGallery('بنطلون نسائي بملمس جليدي', '80 ₪', 'بنطلون صيفي متطور مصنوع بتقنية تبريد.', ['https://img.kwcdn.com/product/fancy/4caa6635-ed53-42ce-9919-2cd51733cfd9.jpg', 'https://img.kwcdn.com/product/fancy/4caa6635-ed53-42ce-9919-2cd51733cfd9.jpg?imageView2/2/w/100/q/80'], ['S', 'M', 'L', 'XL'], ['أسود جليدي / Ice Black', 'رمادي بارد / Cool Gray'])" class="add-to-cart-btn bg-[#121418] hover:bg-[#dfb76c] text-gold hover:text-black border border-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition-all">خيارات المنتج</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card bg-[#1a1d24] border border-gray-800 p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1 shadow-md group">
+                        <div>
+                            <div class="w-full h-48 bg-[#121418] rounded-xl flex items-center justify-center border border-gray-800/60 mb-4 relative overflow-hidden">
+                                <img src="https://img.kwcdn.com/product/fancy/32252a10-6663-436a-8188-c81805260e3f.jpg" alt="Instant Tightening Body Oil" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <button onclick="openQuickViewWithGallery('زيت شد وتنحيف الجسم الفوري', '65 ₪', 'زيت متطور مخصص للشد الفوري ورفع وترطيب البشرة بمكونات طبيعية 100%.', ['https://img.kwcdn.com/product/fancy/32252a10-6663-436a-8188-c81805260e3f.jpg'], ['عبوة 50ml / 50ml Bottle'], ['أساسي / Standard'])" class="absolute inset-0 bg-black/70 flex items-center justify-center text-xs font-bold text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <i class="fas fa-eye ml-1"></i> <span class="quick-view-text">معاينة الألوان</span>
+                                </button>
+                            </div>
+                            <h4 class="font-bold text-sm text-white mb-2 leading-snug">زيت شد وتنحيف الجسم الفوري بمكونات طبيعية</h4>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 mt-4 border-t border-gray-800/60">
+                            <span class="text-gold font-black text-base">65 ₪</span>
+                            <button onclick="openQuickViewWithGallery('زيت شد وتنحيف الجسم الفوري', '65 ₪', 'زيت متطور مخصص للشد الفوري.', ['https://img.kwcdn.com/product/fancy/32252a10-6663-436a-8188-c81805260e3f.jpg'], ['عبوة 50ml / 50ml Bottle'], ['أساسي / Standard'])" class="add-to-cart-btn bg-[#121418] hover:bg-[#dfb76c] text-gold hover:text-black border border-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition-all">خيارات المنتج</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-4">
+                <h3 id="reviews-heading" class="text-xs font-bold uppercase tracking-wider text-gray-500">قالوا عن متجر JO العالمي</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-[#121418]/60 border border-gray-800/80 p-5 rounded-2xl space-y-3 backdrop-blur-sm">
+                        <div class="flex items-center justify-between">
+                            <h5 class="text-xs font-bold text-white">محمد أ. (غزة)</h5>
+                            <div class="text-[10px] text-amber-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                        <p id="review-1" class="text-xs text-gray-400 font-light leading-relaxed">"القطع جودتها ممتازة جداً وخامات الملابس باردة ومطابقة تماماً للصور الحقيقية المعروضة، ميزة المعاينة والفتح قبل الدفع مع المندوب مريحة جداً."</p>
+                    </div>
+                    <div class="bg-[#121418]/60 border border-gray-800/80 p-5 rounded-2xl space-y-3 backdrop-blur-sm">
+                        <div class="flex items-center justify-between">
+                            <h5 class="text-xs font-bold text-white">أحمد س.</h5>
+                            <div class="text-[10px] text-amber-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                        <p id="review-2" class="text-xs text-gray-400 font-light leading-relaxed">"تعامل راقي جداً والقطع حصرية فعلاً وصعب تلاقيها بالسوق المحلي بنفس هذا السعر والجودة الفخمة. براند يستحق الدعم والثقة الكبيرة."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="lg:col-span-1 bg-[#121418] border border-gray-800 p-6 rounded-3xl h-fit sticky top-28 space-y-6 shadow-xl hidden lg:block">
+            <h3 id="cart-title" class="font-black text-sm text-white border-b border-gray-800 pb-3 flex items-center gap-2"><i class="fas fa-shopping-cart text-gold"></i> حقيبة المشتريات</h3>
+            <div id="sidebar-cart-items" class="space-y-3 max-h-[260px] overflow-y-auto pr-1"><p class="text-center text-gray-500 text-xs py-12">السلة فارغة</p></div>
+            
+            <div class="border-t border-gray-800/60 pt-4 space-y-2">
+                <label id="pay-label" class="text-[11px] font-bold uppercase text-gray-500 tracking-wider">طريقة الدفع المفضلة:</label>
+                <select id="payment-method" class="w-full bg-[#1a1d24] border border-gray-800 text-xs text-white rounded-xl p-3 focus:border-gold outline-none">
+                    <option value="الدفع عند الاستلام (COD)">💵 الدفع نقداً عند الاستلام بعد المعاينة</option>
+                    <option value="محفظة رقمية مسبقة (شحن مجاني)">📱 محفظة رقمية مسبقاً (شحن مجاني بالكامل)</option>
+                    <option value="بطاقة ائتمانية / فيزا">💳 بطاقة ائتمانية ومصرفية مباشرة</option>
+                </select>
+            </div>
+
+            <div class="border-t border-gray-800 pt-3 space-y-4">
+                <div class="flex justify-between items-center font-bold text-sm text-white"><span id="cart-total-text">إجمالي الحساب:</span><span id="sidebar-cart-total" class="text-gold font-black text-lg">0 ₪</span></div>
+                <button onclick="sendOrder()" id="checkout-btn" class="w-full bg-[#dfb76c] hover:bg-[#b38938] text-black font-black py-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-xl transition-all">اطلب الآن عبر الواتساب</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="quickview-modal" class="fixed inset-0 bg-black/80 z-50 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-[#121418] border border-gray-800 w-full max-w-xl rounded-3xl p-6 relative space-y-5">
+            <button onclick="closeQuickView()" class="absolute top-4 left-4 text-gray-400 hover:text-white"><i class="fas fa-times"></i></button>
+            
+            <div class="space-y-3">
+                <div class="w-full h-48 bg-[#1a1d24] rounded-2xl flex items-center justify-center border border-gray-800 overflow-hidden">
+                    <img id="qv-img" src="" alt="Product Main Image" class="w-full h-full object-cover">
+                </div>
+                <div id="qv-gallery" class="flex items-center gap-2 overflow-x-auto pb-1">
+                    </div>
+            </div>
+
+            <div class="space-y-1">
+                <h4 id="qv-name" class="text-sm font-black text-white">اسم المنتج</h4>
+                <div class="text-gold font-black text-base" id="qv-price">0 ₪</div>
+                <p id="qv-desc" class="text-[11px] text-gray-400 leading-relaxed font-light">تفاصيل المنتج.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                    <label id="size-label" class="text-[10px] text-gray-500 font-bold">المقاس / Size:</label>
+                    <select id="qv-size" class="w-full bg-[#1a1d24] border border-gray-800 text-xs text-white rounded-lg p-2 outline-none focus:border-gold"></select>
+                </div>
+                <div class="space-y-1">
+                    <label id="color-label" class="text-[10px] text-gray-500 font-bold">اللون / Color:</label>
+                    <select id="qv-color" class="w-full bg-[#1a1d24] border border-gray-800 text-xs text-white rounded-lg p-2 outline-none focus:border-gold"></select>
+                </div>
+            </div>
+
+            <button id="qv-add-btn" class="w-full bg-[#dfb76c] hover:bg-[#b38938] text-black font-black py-3 rounded-xl text-xs transition-all">تأكيد وإضافة لحقيبة المشتريات</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/970595541601" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl whatsapp-pulse hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="bg-[#121418] border-t border-gray-800/60 py-8 text-center text-xs text-gray-600">&copy; 2026 <span id="footer-text">جميع الحقوق محفوظة لشركة ومتجر JO الإلكتروني.</span></footer>
+
+    <script>
+        let currentLang = 'ar';
+        let cart = JSON.parse(localStorage.getItem('jo_cart')) || [];
+
+        const translations = {
+            ar: {
+                title: "JO Store | الفخامة العالمية بين يديك",
+                brandTitle: "متجر <span class='text-gold'>JO</span> العالمي",
+                home: "الرئيسية", tech: "الأجهزة الذكية", acc: "الإكسسوارات الفاخرة", about: "من نحن؟",
+                reviewsHeading: "قالوا عن متجر JO العالمي",
+                cartTitle: "حقيبة المشتريات",
+                emptyCart: "السلة فارغة",
+                sizeLabel: "المقاس / Size:",
+                colorLabel: "اللون / Color:",
+                checkout: "اطلب الآن عبر الواتساب",
+                announcement: "🔥 عروض صيف 2026: شحن مجاني بالكامل عند الدفع المسبق الحصري | الدفع عند الاستلام متاح بعد المعاينة الكاملة طوال الأسبوع 🔥"
+            },
+            en: {
+                title: "JO Store | Global Luxury",
+                brandTitle: "<span class='text-gold'>JO</span> Global Store",
+                home: "Home", tech: "Smart Devices", acc: "Luxury Accessories", about: "About Us",
+                reviewsHeading: "What they say",
+                cartTitle: "Shopping Cart",
+                emptyCart: "Empty",
+                sizeLabel: "Size:",
+                colorLabel: "Color:",
+                checkout: "Order via WhatsApp",
+                announcement: "🔥 Summer 2026 Offers: Free shipping on pre-orders | Cash on delivery available 🔥"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.getElementById('html-tag');
+            const langBtn = document.getElementById('lang-btn-text');
+            
+            if (currentLang === 'en') {
+                html.setAttribute('dir', 'ltr'); html.setAttribute('lang', 'en');
+                langBtn.innerText = 'العربية';
+            } else {
+                html.setAttribute('dir', 'rtl'); html.setAttribute('lang', 'ar');
+                langBtn.innerText = 'English';
+            }
+
+            const t = translations[currentLang];
+            document.getElementById('site-title').innerText = t.title;
+            document.getElementById('brand-title').innerHTML = t.brandTitle;
+            document.getElementById('nav-home').innerText = t.home;
+            document.getElementById('nav-tech').innerText = t.tech;
+            document.getElementById('nav-acc').innerText = t.acc;
+            document.getElementById('nav-about').innerText = t.about;
+            document.getElementById('reviewsHeading').innerText = t.reviewsHeading;
+            document.getElementById('cart-title').innerHTML = `<i class="fas fa-shopping-cart text-gold"></i> ${t.cartTitle}`;
+            document.getElementById('checkout-btn').innerText = t.checkout;
+            document.getElementById('announcement-text').innerText = t.announcement;
+            document.getElementById('size-label').innerText = t.sizeLabel;
+            document.getElementById('color-label').innerText = t.colorLabel;
+            
+            updateCartUI();
+        }
+
+        // دالة تفعيل المعاينة مع معرض صور الألوان المتعددة
+        function openQuickViewWithGallery(name, price, desc, imgUrls = [], sizes = [], colors = []) {
+            const modal = document.getElementById('quickview-modal');
+            const mainImg = document.getElementById('qv-img');
+            const gallery = document.getElementById('qv-gallery');
+            
+            // تعيين البيانات الأساسية
+            document.getElementById('qv-name').innerText = name;
+            document.getElementById('qv-price').innerText = price;
+            document.getElementById('qv-desc').innerText = desc;
+            
+            // تعيين الصورة الرئيسية الأولى
+            mainImg.src = imgUrls[0];
+            
+            // بناء معرض الصور المصغرة حركياً
+            if (imgUrls.length > 1) {
+                gallery.innerHTML = imgUrls.map((url, index) => `
+                    <div onclick="changeMainImage('${url}')" class="w-14 h-14 rounded-lg overflow-hidden border-2 ${index === 0 ? 'border-gold' : 'border-gray-800'} cursor-pointer hover:border-gold/50 transition-colors flex-shrink-0">
+                        <img src="${url}" alt="Color View ${index+1}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+                gallery.classList.remove('hidden');
+            } else {
+                gallery.classList.add('hidden');
+            }
+            
+            // بناء قوائم المقاس واللون
+            const sizeSelect = document.getElementById('qv-size');
+            const colorSelect = document.getElementById('qv-color');
+            sizeSelect.innerHTML = sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+            colorSelect.innerHTML = colors.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            // ربط زر الشراء
+            const numericPrice = parseInt(price);
+            document.getElementById('qv-add-btn').onclick = function() {
+                const selectedSize = sizeSelect.value || 'N/A';
+                const selectedColor = colorSelect.value || 'N/A';
+                addToCart(name, numericPrice, selectedSize, selectedColor);
+                closeQuickView();
+            };
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        // دالة تغيير الصورة الكبيرة عند الضغط على المصغرات
+        function changeMainImage(imageUrl) {
+            document.getElementById('qv-img').src = imageUrl;
+            // تحديث حدود الصور المصغرة (اختياري، لتمييز الصورة المختارة)
+            document.querySelectorAll('#qv-gallery div').forEach(div => div.classList.remove('border-gold'));
+            event.currentTarget.classList.add('border-gold');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickview-modal').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function addToCart(name, price, size = 'N/A', color = 'N/A') {
+            let item = cart.find(i => i.name === name && i.size === size && i.color === color);
+            if (item) item.qty++; else cart.push({ name, price, size, color, qty: 1 });
+            saveCart();
+        }
+        
+        function changeQty(index, amount) {
+            cart[index].qty += amount;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart();
+        }
+        
+        function saveCart() { 
+            localStorage.setItem('jo_cart', JSON.stringify(cart)); 
+            updateCartUI(); 
+        }
+        
+        function updateCartUI() {
+            const sidebarItems = document.getElementById('sidebar-cart-items');
+            const sidebarTotal = document.getElementById('sidebar-cart-total');
+            const t = translations[currentLang];
+            
+            if (cart.length === 0) {
+                sidebarItems.innerHTML = `<p class="text-center text-gray-500 text-xs py-12">${t.emptyCart}</p>`;
+                sidebarTotal.innerText = '0 ₪'; 
+                return;
+            }
+            
+            let totalCash = 0;
+            sidebarItems.innerHTML = cart.map((item, index) => { 
+                totalCash += item.price * item.qty; 
+                return `
+                <div class="bg-[#1a1d24] p-3 rounded-xl border border-gray-800 text-xs space-y-1.5">
+                    <div class="flex justify-between items-start">
+                        <div class="max-w-[70%]"><h5 class="text-white truncate font-bold">${item.name}</h5></div>
+                        <span class="text-gold font-black">${item.price * item.qty} ₪</span>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] text-gray-400">
+                        <div>📏 م: <span class="text-white">${item.size}</span> | 🎨 ل: <span class="text-white">${item.color}</span></div>
+                        <div class="flex items-center gap-2 bg-[#121418] rounded-md p-1 border border-gray-800/80">
+                            <button onclick="changeQty(${index}, -1)" class="text-gray-400 px-1"><i class="fas fa-minus text-[8px]"></i></button>
+                            <span class="text-white font-bold">${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)" class="text-gold px-1"><i class="fas fa-plus text-[8px]"></i></button>
+                        </div>
+                    </div>
+                </div>`; 
+            }).join('');
+            
+            sidebarTotal.innerText = totalCash + ' ₪';
+        }
+
+        function sendOrder() {
+            if (cart.length === 0) return;
+            const payMethod = document.getElementById('payment-method').value;
+            let message = "🛍️ *طلب شراء جديد من موقع JO الإلكتروني العالمي* 🛍️\n\n";
+            let total = 0;
+            
+            cart.forEach(item => { 
+                total += item.price * item.qty; 
+                message += `▪️ *المنتج:* ${item.name}\n   *المقاس:* ${item.size} | *اللون:* ${item.color}\n   *العدد:* ${item.qty} 👈 *الحساب:* ${item.price * item.qty} ₪\n\n`; 
+            });
+            
+            message += `💳 *طريقة الدفع المختارة:* ${payMethod}\n`;
+            message += `💰 *الإجمالي النهائي للحساب:* ${total} ₪\n\n📍 *تأكيد الحجز وبدء الشحن الفوري للمعاينة والتوصيل.*`;
+            window.open(`https://wa.me/970595541601?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartUI);
+    </script>
+</body>
+</html>

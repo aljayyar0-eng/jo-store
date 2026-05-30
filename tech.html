@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title">JO Store | الأجهزة الذكية العالمية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Cairo', 'Poppins', sans-serif; background-color: #0b0c0e; color: #e4e6eb; transition: all 0.3s ease; }
+        .gold-gradient { background: linear-gradient(135deg, #dfb76c 0%, #b38938 100%); }
+        .text-gold { color: #dfb76c; }
+        .product-card:hover { box-shadow: 0 10px 30px -5px rgba(223, 183, 108, 0.18); border-color: #dfb76c; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <div class="gold-gradient text-black text-[11px] sm:text-xs font-black py-2 px-4 text-center overflow-hidden whitespace-nowrap shadow-md">
+        <span id="announcement-text">🔥 قسم الأجهزة الذكية: تقنيات عالمية مستوردة وحصرية بأعلى جودة وضمان فحص كامل 🔥</span>
+    </div>
+
+    <header class="bg-[#121418] border-b border-gray-800/80 sticky top-0 z-40 backdrop-blur-md bg-opacity-95 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex flex-col md:flex-row justify-between items-center py-4 md:py-0 gap-4 md:gap-0">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center font-black text-black text-2xl shadow-xl">JO</div>
+                <div>
+                    <h1 class="text-lg font-black text-white">متجر <span class="text-gold">JO</span> العالمي</h1>
+                    <p class="text-[10px] text-gray-400">قسم الأجهزة الإلكترونية الذكية</p>
+                </div>
+            </div>
+            <nav class="flex items-center gap-2 sm:gap-6 text-xs sm:text-sm font-medium text-gray-400">
+                <a href="index.html" class="px-3 py-2 hover:text-gold transition-colors">الرئيسية</a>
+                <a href="tech.html" class="px-3 py-2 text-gold font-bold border-b-2 border-[#dfb76c]">الأجهزة الذكية</a>
+                <a href="accessories.html" class="px-3 py-2 hover:text-gold transition-colors">الإكسسوارات الفاخرة</a>
+                <a href="about.html" class="px-3 py-2 hover:text-gold transition-colors">من نحن؟</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div class="lg:col-span-3 space-y-8">
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500">الأجهزة الإلكترونية المتوفرة</h3>
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    
+                    <div class="product-card bg-[#1a1d24] border border-gray-800 p-5 rounded-2xl flex flex-col justify-between transition-all duration-300 shadow-md group">
+                        <div>
+                            <div class="w-full h-48 bg-[#121418] rounded-xl flex items-center justify-center border border-gray-800/60 mb-4 overflow-hidden relative">
+                                <i class="fas fa-headphones-simple text-4xl text-gold group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-white mb-2">سماعة رأس لاسلكية محيطية فخمة</h4>
+                            <p class="text-xs text-gray-400 font-light line-clamp-2">صوت عالي الدقة، عزل ضوضاء بالكامل، بطارية تدوم حتى 40 ساعة متواصلة.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 mt-4 border-t border-gray-800/60">
+                            <span class="text-gold font-black text-base">180 ₪</span>
+                            <button onclick="addToCart('سماعة رأس لاسلكية فخمة', 180, 'Standard', 'أسود الملكي')" class="bg-[#121418] hover:bg-[#dfb76c] text-gold hover:text-black border border-gray-800 px-4 py-2 rounded-xl text-xs font-bold transition-all">إضافة للسلة</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1 bg-[#121418] border border-gray-800 p-6 rounded-3xl h-fit sticky top-28 space-y-6 shadow-xl hidden lg:block">
+            <h3 class="font-black text-sm text-white border-b border-gray-800 pb-3 flex items-center gap-2"><i class="fas fa-shopping-cart text-gold"></i> حقيبة المشتريات</h3>
+            <div id="sidebar-cart-items" class="space-y-3 max-h-[260px] overflow-y-auto pr-1"></div>
+            <div class="border-t border-gray-800/60 pt-4 space-y-2">
+                <label class="text-[11px] font-bold text-gray-500">طريقة الدفع:</label>
+                <select id="payment-method" class="w-full bg-[#1a1d24] border border-gray-800 text-xs text-white rounded-xl p-3 outline-none"><option value="الدفع عند الاستلام (COD)">💵 الدفع نقداً عند الاستلام</option></select>
+            </div>
+            <div class="border-t border-gray-800 pt-3 space-y-4">
+                <div class="flex justify-between items-center font-bold text-sm text-white"><span>الإجمالي:</span><span id="sidebar-cart-total" class="text-gold font-black text-lg">0 ₪</span></div>
+                <button onclick="sendOrder()" class="w-full bg-[#dfb76c] hover:bg-[#b38938] text-black font-black py-4 rounded-xl text-xs">اطلب الآن عبر الواتساب</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#121418] border-t border-gray-800/60 py-8 text-center text-xs text-gray-600">&copy; 2026 جميع الحقوق محفوظة لمتجر JO الإلكتروني.</footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('jo_cart')) || [];
+        function addToCart(name, price, size, color) {
+            let item = cart.find(i => i.name === name);
+            if (item) item.qty++; else cart.push({ name, price, size, color, qty: 1 });
+            saveCart();
+        }
+        function changeQty(index, amount) {
+            cart[index].qty += amount; if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart();
+        }
+        function saveCart() { localStorage.setItem('jo_cart', JSON.stringify(cart)); updateCartUI(); }
+        function updateCartUI() {
+            const sidebarItems = document.getElementById('sidebar-cart-items');
+            const sidebarTotal = document.getElementById('sidebar-cart-total');
+            if (cart.length === 0) { sidebarItems.innerHTML = '<p class="text-center text-gray-500 text-xs py-12">السلة فارغة</p>'; sidebarTotal.innerText = '0 ₪'; return; }
+            let totalCash = 0;
+            sidebarItems.innerHTML = cart.map((item, index) => { 
+                totalCash += item.price * item.qty; 
+                return `<div class="bg-[#1a1d24] p-3 rounded-xl border border-gray-800 text-xs flex justify-between items-center"><div><h5 class="text-white font-bold">${item.name}</h5><span class="text-gold">${item.price * item.qty} ₪</span></div><div class="flex items-center gap-2 font-bold text-white"><button onclick="changeQty(${index}, -1)">-</button><span>${item.qty}</span><button onclick="changeQty(${index}, 1)" class="text-gold">+</button></div></div>`;
+            }).join('');
+            sidebarTotal.innerText = totalCash + ' ₪';
+        }
+        function sendOrder() {
+            if (cart.length === 0) return;
+            const payMethod = document.getElementById('payment-method').value;
+            let message = "🛍️ *طلب أجهزة ذكية جديد من موقع JO* 🛍️\n\n";
+            let total = 0;
+            cart.forEach(item => { total += item.price * item.qty; message += `▪️ ${item.name} (العدد: ${item.qty}) - الحساب: ${item.price * item.qty} ₪\n`; });
+            message += `\n💳 طريقة الدفع: ${payMethod}\n💰 الإجمالي: ${total} ₪`;
+            window.open(`https://wa.me/970595541601?text=${encodeURIComponent(message)}`, '_blank');
+        }
+        document.addEventListener('DOMContentLoaded', updateCartUI);
+    </script>
+</body>
+</html>
